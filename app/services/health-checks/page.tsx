@@ -87,6 +87,15 @@ const deliverables = [
   { icon: icons.assessment, title: 'Honest Assessment', description: "A realistic view of what's working and where the gaps are." },
 ];
 
+const whatWeCheck = [
+  { title: 'Configuration', content: 'Does the setup still match how you work? We also check the basics that often get missed: whether the right settings have been enabled, such as Einstein Activity Capture, and whether they are being used in the right way.' },
+  { title: 'Data quality', content: 'Where are the duplicates and gaps, and what is in place to prevent them?' },
+  { title: 'Security settings', content: 'Who can see and change what?' },
+  { title: 'Automations and code', content: 'What does each one do, how well is it built, and where could it be improved?' },
+  { title: 'Integrations', content: 'What is connected to Salesforce? Does each connection follow best practice, or is it a security risk?' },
+  { title: 'User adoption', content: 'Who is using Salesforce, who is not, and what is getting in the way?' },
+];
+
 const whenItHelps = [
   { title: "Users aren't engaged with the system", content: "When your team avoids using Salesforce or finds workarounds, there's usually a reason. We'll identify what's getting in the way." },
   { title: 'Reporting is limited and key KPIs are hard to access', content: "If you can't easily see the numbers that matter, your setup may need adjusting. We'll show you how to get better visibility." },
@@ -108,13 +117,14 @@ export default function HealthChecks() {
       />
       <PageHero
         badge="Health Checks"
-        title="You've invested in Salesforce."
-        highlight="Let's make sure it's working"
+        title="Salesforce health check:"
+        highlight="is it working for your business?"
         description="If Salesforce isn't delivering, there's usually a reason. In our experience, some organisations start with an implementation that never quite fits how the business operates. For others, what was originally a good match has drifted out of sync as the business has evolved."
         image="/images/services/health-checks.jpg"
         imageAlt="Salesforce health check analysis"
         buttons={[
           { label: 'Book A Health Check', href: '/contact', primary: true },
+          { label: 'Take the free assessment', href: '/health-check-assessment' },
         ]}
       />
 
@@ -136,6 +146,9 @@ export default function HealthChecks() {
             </p>
           </div>
         </ScrollReveal>
+        <div className="mt-10">
+          <Accordion items={whatWeCheck} defaultOpen={[0]} />
+        </div>
       </ContentSection>
 
       <ContentSection
@@ -164,6 +177,11 @@ export default function HealthChecks() {
         <ScrollReveal className="mt-8">
           <p className="text-lg text-gray-700 text-center">
             It's a practical way to get clarity and unlock more value from the platform.
+          </p>
+        </ScrollReveal>
+        <ScrollReveal className="mt-8">
+          <p className="text-lg text-gray-700 text-center max-w-3xl mx-auto">
+            We weigh the value of each change to your business against what it would cost. High value, low spend comes first.
           </p>
         </ScrollReveal>
       </ContentSection>

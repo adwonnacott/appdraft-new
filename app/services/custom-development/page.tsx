@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import PageHero from '@/components/sections/PageHero';
 import ContentSection from '@/components/sections/ContentSection';
 import FeatureGrid from '@/components/sections/FeatureGrid';
@@ -76,7 +77,7 @@ const icons = {
 };
 
 const faqItems = [
-  { title: 'What is the difference between Salesforce configuration and custom development?', content: 'Configuration means using Salesforce\'s built-in tools, including fields, layouts, flows, and reports, to set up the system without writing code. Custom development means writing Apex code or Lightning Web Components to build functionality that does not exist out of the box.' },
+  { title: 'What is the difference between Salesforce configuration and custom development?', content: 'Configuration means using Salesforce\'s built-in tools, including fields, layouts and reports, to set up the system without writing code. Custom development means writing Apex code or Lightning Web Components to build functionality that does not exist out of the box.' },
   { title: 'Do you build Salesforce integrations with third-party systems?', content: 'Yes. We integrate Salesforce with accounting software, ERP systems, marketing platforms, telephony, and custom internal tools. We have built our own Salesforce-Xero integration product as well as bespoke client solutions.' },
   { title: 'Do you work on fixed price or time and materials?', content: 'Time and materials. Most fixed-price quotes will factor in an element of risk of overrun, so they are often inflated, which we think is unfair to the client. With time and materials you only pay for what you actually consume. We give clear estimates upfront and keep you informed throughout.' },
   { title: 'When does it make sense to build custom versus using an AppExchange app?', content: 'AppExchange apps are faster and lower risk for common requirements. Custom development makes sense when you have a specific workflow no off-the-shelf app covers, when data security prevents third-party access, or when the long-term licensing cost of an app exceeds a one-off build.' },
@@ -101,6 +102,15 @@ const developmentTypes = [
     title: 'Specialist process platforms',
     content: 'Patient management systems and other tailored solutions for regulated or complex service environments.',
   },
+];
+
+const examples = [
+  { title: 'Deal Builder', description: 'Quotes built on the opportunity, with bundles, margin and tax worked out on every line, and a branded PDF at the end.', href: '/accelerators/deal-builder', link: 'See Deal Builder' },
+  { title: 'Salesforce and Xero', description: 'Invoices raised from the Salesforce record, with payments, credit notes and status coming back from Xero.', href: '/accelerators/salesforce-xero', link: 'See Salesforce and Xero' },
+  { title: 'Performance dashboards', description: 'Interactive dashboards inside Salesforce, with targets measured to the day and the records behind every number.', href: '/accelerators/performance-dashboard', link: 'See the dashboard' },
+  { title: 'Custom Agentforce sales agents', description: 'An agent that qualifies new leads and books meetings with the right person, built for a European manufacturer.', href: '/case-studies/agentforce-sdr-lead-qualification-european-manufacturer', link: 'Read the case study' },
+  { title: 'Account plans', description: 'A relationship map showing who influences a deal, next to a grid of what each customer has bought and what they could buy next.' },
+  { title: 'Companies House lookup', description: 'Find a UK company from the account page and bring its details, filings and officers into Salesforce without retyping.' },
 ];
 
 const integrationFeatures = [
@@ -137,9 +147,9 @@ export default function CustomDevelopment() {
       />
       <PageHero
         badge="Custom Development"
-        title="Use Salesforce to run"
-        highlight="more of your business"
-        description="Salesforce is often seen as just a sales tool. But it's a flexible platform that can support far more, including finance, operations, and specialist processes. We help clients extend Salesforce to cover the day-to-day tools they need."
+        title="Custom Salesforce development,"
+        highlight="built around your business"
+        description="We build custom components inside Salesforce using the best AI tooling available, and pass the savings directly on to you. You can do more with less, and end up with a Salesforce that works specifically for you, for a modest investment."
         image="/images/services/custom-development.jpg"
         imageAlt="Custom Salesforce development"
         buttons={[
@@ -157,6 +167,42 @@ export default function CustomDevelopment() {
           <p className="text-lg text-gray-700 leading-relaxed text-center">
             Some solutions are built entirely within Salesforce. Others involve integrating with third-party platforms to create a joined-up experience.
           </p>
+        </ScrollReveal>
+      </ContentSection>
+
+      <ContentSection
+        title="Examples of what we've built"
+        background="gray"
+      >
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {examples.map((example) => (
+            <div key={example.title} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-card flex flex-col">
+              <h3 className="text-xl font-semibold text-gray-900 mb-3">{example.title}</h3>
+              <p className="text-gray-600 leading-relaxed">{example.description}</p>
+              {example.href && (
+                <Link href={example.href} className="mt-4 font-semibold text-[#19779b] hover:text-[#14698c]">
+                  {example.link}
+                </Link>
+              )}
+            </div>
+          ))}
+        </div>
+      </ContentSection>
+
+      <ContentSection
+        title="More for a modest investment"
+        background="white"
+        centered={false}
+      >
+        <ScrollReveal>
+          <div className="max-w-4xl space-y-4 text-lg text-gray-700 leading-relaxed">
+            <p>
+              Custom development used to be hard to justify unless you had a large budget. AI has changed that. We are a Salesforce partner that uses it to its fullest extent, which takes much of the time out of building.
+            </p>
+            <p>
+              We pass that saving directly on to our clients. You can do more with less investment, and the result is a customised Salesforce that works specifically for you.
+            </p>
+          </div>
         </ScrollReveal>
       </ContentSection>
 
